@@ -27,7 +27,7 @@ fun SettingsScreen(
 ) {
     var showDeleteAllDialog by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val matchCount by repository.getAllMatchesWithData()
+    val matches by repository.getAllMatchesWithData()
         .collectAsState(initial = emptyList())
 
     Scaffold(
@@ -92,7 +92,7 @@ fun SettingsScreen(
                     modifier = Modifier.padding(16.dp)
                 ) {
                     Text(
-                        text = "Total Matches: ${matchCount.size}",
+                        text = "Total Matches: ${matches.size}",
                         fontSize = 16.sp,
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
@@ -198,8 +198,8 @@ fun SettingsScreen(
                 TextButton(
                     onClick = {
                         scope.launch {
-                            repository.getAllMatchesWithData().value.forEach {
-                                repository.deleteCompleteMatch(it.match.matchId)
+                            matches.forEach { matchWithData ->
+                                repository.deleteCompleteMatch(matchWithData.match.matchId)
                             }
                             showDeleteAllDialog = false
                         }
